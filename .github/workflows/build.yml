@@ -1,0 +1,26 @@
+name: Compilar PKG de PS3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar con el SDK de PS3 (PSL1GHT + tiny3D)
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src flipacholas/ps3devextra:latest sh -c "make clean; make pkg" 2>&1 | tee build_log.txt
+          ls -la
+
+      - name: Guardar el PKG
+        uses: actions/upload-artifact@v4
+        with:
+          name: PACIFIC_DRIVE_PKG
+          path: |
+            *.pkg
+            build_log.txt
+          if-no-files-found: warn
