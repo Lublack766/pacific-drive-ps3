@@ -1,0 +1,76 @@
+P.A.C.I.F.I.C D.R.I.V.E  -  Fase 1  (Desarrollado por Lublack766)
+==================================================================
+
+QUE ES ESTO
+Es el codigo completo del juego (fase 1) listo para convertirse en un PKG para
+PS3 con HEN. NO necesitas Linux ni WSL: el PKG lo compila GRATIS la nube de
+GitHub (GitHub Actions) y tu solo descargas el resultado.
+
+IMPORTANTE (honestidad)
+Yo no tengo una PS3 ni un emulador para probar. El codigo pasa la revision de
+sintaxis, pero la primera compilacion real ocurrira en GitHub. Si algo falla,
+GitHub te muestra un registro de errores: copialo y pegamelo y lo arreglo.
+
+--------------------------------------------------------------------------
+PARTE A - CREAR EL PKG (en tu PC, solo con el navegador)
+--------------------------------------------------------------------------
+1. Descomprime el ZIP en una carpeta (clic derecho > Extraer todo).
+2. Entra en https://github.com y crea una cuenta gratis (o inicia sesion).
+3. Arriba a la derecha pulsa "+" > "New repository".
+   - Repository name: pacific-drive-ps3
+   - Elige "Public" (es gratis y sin limites de minutos).
+   - Pulsa "Create repository".
+4. En la pagina nueva pulsa el enlace "uploading an existing file".
+5. Abre la carpeta que descomprimiste, selecciona TODO su contenido
+   (Ctrl + A) y ARRASTRALO a la pagina de GitHub.
+   Deben subirse: Makefile, ICON0.PNG, las carpetas source, data, pkgfiles,
+   tools, arte_conceptual y la carpeta oculta ".github".
+   * Si en la lista NO aparece ".github/workflows/build.yml", haz esto:
+     pulsa "Add file" > "Create new file", en el nombre escribe exactamente
+     .github/workflows/build.yml  (al escribir las barras se crean las
+     carpetas), abre build.yml del ZIP con el Bloc de notas, copia todo su
+     texto y pegalo ahi.
+6. Abajo pulsa el boton verde "Commit changes".
+7. Arriba entra en la pestana "Actions". Veras "Compilar PKG de PS3" en marcha
+   (circulo amarillo). Tarda entre 3 y 10 minutos.
+   - Si no arranca solo: Actions > "Compilar PKG de PS3" > "Run workflow".
+8. Cuando salga un circulo VERDE, entra en esa ejecucion, baja hasta
+   "Artifacts" y descarga "PACIFIC_DRIVE_PKG". Es un ZIP: descomprimelo.
+   Dentro estan los archivos .pkg y build_log.txt.
+   - Si sale una X ROJA: entra, abre el paso "Compilar con el SDK de PS3",
+     copia las ultimas ~40 lineas y pegamelas en el chat.
+
+--------------------------------------------------------------------------
+PARTE B - INSTALARLO EN LA PS3 (con HEN activado)
+--------------------------------------------------------------------------
+1. Usa un USB en formato FAT32. Copia a la RAIZ del USB el archivo
+   PACIFIC_DRIVE.pkg (si hay dos, usa el que NO termina en .gnpdrm.pkg;
+   si ese no instala, prueba el otro).
+2. En la PS3 activa HEN (menu del navegador: "Enable HEN") .
+3. En el XMB ve a: Juego > Package Manager > Install Package Files >
+   Standard > elige tu USB > PACIFIC_DRIVE.pkg > pulsa X.
+4. Cuando termine, el juego aparece en Juego con el nombre
+   "P.A.C.I.F.I.C D.R.I.V.E" y su icono. Fondo del XMB: PIC1.PNG.
+
+--------------------------------------------------------------------------
+CONTROLES
+--------------------------------------------------------------------------
+Menu:   Arriba/Abajo mover, X elegir.
+Juego:  R2 o X acelerar | L2 o Cuadrado frenar/marcha atras
+        Stick izq. o cruceta izq/der girar | Triangulo luces
+        START volver al menu | SELECT + Circulo reiniciar el coche
+
+QUE HAY EN LA FASE 1
+- Menu pulido con titulo, siglas y "Desarrollado por Lublack766".
+- Mundo 3D: carretera circular, bosque, rocas, estacion de carga.
+- Ciclo de dia y noche (el reloj va en pantalla) con sol, luna y estrellas.
+- Anomalias: Tormenta de Deriva (lluvia y relampagos) y Orbes de
+  Interferencia (drenan la energia del coche).
+- Coche con luces, faros, ruedas y energia.
+
+SIGUIENTES FASES
+2) Mas anomalias, modelos y zonas.  3) Pantalla dividida 2 jugadores.
+4) Online con salas (servidor aparte).  5) Pulido final y revision completa.
+
+Prueba opcional sin consola: el emulador RPCS3 (Windows) puede abrir el
+PKG/EBOOT para probarlo en el PC antes de pasarlo a la PS3.
